@@ -1,0 +1,476 @@
+-- =======================================================
+-- JARVIS GOD-TIER UNIVERSAL HUB (50 SCRIPTS - EXTREME EDITION)
+-- รวม 50 ฟังก์ชั่นระดับเทพ รันได้ทุกแมพ ปรับแต่งโค้ดสะอาด อ่านง่าย
+-- =======================================================
+
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local CoreGui = game:GetService("CoreGui")
+local Lighting = game:GetService("Lighting")
+local TeleportService = game:GetService("TeleportService")
+local HttpService = game:GetService("HttpService")
+
+-- ป้องกันการรันสคริปต์ซ้ำซ้อน
+if CoreGui:FindFirstChild("JarvisGodHub") then
+    CoreGui.JarvisGodHub:Destroy()
+end
+
+-- สร้าง ScreenGui
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "JarvisGodHub"
+ScreenGui.Parent = CoreGui
+ScreenGui.ResetOnSpawn = false
+
+-- หน้าต่างหลัก (Main UI)
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Parent = ScreenGui
+MainFrame.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+MainFrame.BorderSizePixel = 0
+MainFrame.Position = UDim2.new(0.5, -225, 0.5, -200)
+MainFrame.Size = UDim2.new(0, 450, 0, 400)
+MainFrame.Active = true
+MainFrame.Draggable = true
+
+local UICorner = Instance.new("UICorner")
+UICorner.CornerRadius = UDim.new(0, 12)
+UICorner.Parent = MainFrame
+
+local UIStroke = Instance.new("UIStroke")
+UIStroke.Parent = MainFrame
+UIStroke.Color = Color3.fromRGB(255, 0, 0)
+UIStroke.Thickness = 2
+
+-- หัวข้อ UI (Title)
+local Title = Instance.new("TextLabel")
+Title.Parent = MainFrame
+Title.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+Title.Size = UDim2.new(1, 0, 0, 45)
+Title.Font = Enum.Font.GothamBold
+Title.Text = "🔥 JARVIS GOD HUB [50 SCRIPTS] 🔥"
+Title.TextColor3 = Color3.fromRGB(255, 50, 50)
+Title.TextSize = 16
+
+local TitleCorner = Instance.new("UICorner")
+TitleCorner.CornerRadius = UDim.new(0, 12)
+TitleCorner.Parent = Title
+
+-- ปุ่มเปิด/ปิด UI (Toggle Button)
+local ToggleButton = Instance.new("TextButton")
+ToggleButton.Name = "ToggleButton"
+ToggleButton.Parent = ScreenGui
+ToggleButton.BackgroundColor3 = Color3.fromRGB(200, 0, 0)
+ToggleButton.Position = UDim2.new(0, 20, 0.5, -25)
+ToggleButton.Size = UDim2.new(0, 50, 0, 50)
+ToggleButton.Font = Enum.Font.GothamBold
+ToggleButton.Text = "JARVIS"
+ToggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+ToggleButton.TextSize = 10
+
+local ToggleCorner = Instance.new("UICorner")
+ToggleCorner.CornerRadius = UDim.new(1, 0)
+ToggleCorner.Parent = ToggleButton
+
+ToggleButton.MouseButton1Click:Connect(function()
+    MainFrame.Visible = not MainFrame.Visible
+end)
+
+-- ScrollingFrame สำหรับบรรจุ 50 สคริปต์
+local ScrollFrame = Instance.new("ScrollingFrame")
+ScrollFrame.Parent = MainFrame
+ScrollFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+ScrollFrame.BorderSizePixel = 0
+ScrollFrame.Position = UDim2.new(0, 10, 0, 55)
+ScrollFrame.Size = UDim2.new(1, -20, 1, -65)
+ScrollFrame.CanvasSize = UDim2.new(0, 0, 0, 2550) -- 50 ปุ่ม
+ScrollFrame.ScrollBarThickness = 6
+
+local UIListLayout = Instance.new("UIListLayout")
+UIListLayout.Parent = ScrollFrame
+UIListLayout.SortOrder = Enum.SortOrder.LayoutOrder
+UIListLayout.Padding = UDim.new(0, 5)
+
+-- ตัวแปรเก็บสถานะการทำงาน (States)
+local States = {
+    Noclip = false,
+    Fly = false,
+    ESP = false,
+    AutoClicker = false,
+    Spinbot = false,
+    Hitbox = false,
+    Rainbow = false,
+    KillAura = false,
+    FastPunch = false
+}
+
+-- รายชื่อสคริปต์ทั้ง 50 รายการ
+local scriptsData = {
+    { Name = "1. Speed Hack x2 (วิ่งไวสายฟ้า)", Callback = function()
+        if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("Humanoid") then
+            LocalPlayer.Character.Humanoid.WalkSpeed = 50
+        end
+    end },
+    { Name = "2. Super Jump (กระโดดทะลุตึก)", Callback = function()
+        if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("Humanoid") then
+            LocalPlayer.Character.Humanoid.JumpPower = 120
+        end
+    end },
+    { Name = "3. Fly Hack (บินอิสระ)", Callback = function()
+        States.Fly = not States.Fly
+        if States.Fly then
+            local Bv = Instance.new("BodyVelocity")
+            Bv.Name = "JarvisFly"
+            Bv.MaxForce = Vector3.new(1e6, 1e6, 1e6)
+            Bv.Parent = LocalPlayer.Character.HumanoidRootPart
+            task.spawn(function()
+                while States.Fly do
+                    Bv.Velocity = workspace.CurrentCamera.CFrame.LookVector * 50
+                    task.wait()
+                end
+                Bv:Destroy()
+            end)
+        end
+    end },
+    { Name = "4. Noclip (เดินทะลุกำแพง)", Callback = function()
+        States.Noclip = not States.Noclip
+        RunService.Stepped:Connect(function()
+            if States.Noclip and LocalPlayer.Character then
+                for _, part in pairs(LocalPlayer.Character:GetDescendants()) do
+                    if part:IsA("BasePart") then part.CanCollide = false end
+                end
+            end
+        end)
+    end },
+    { Name = "5. ESP Player (มองทะลุตัวละคร)", Callback = function()
+        States.ESP = not States.ESP
+        for _, p in pairs(Players:GetPlayers()) do
+            if p ~= LocalPlayer and p.Character then
+                if States.ESP and not p.Character:FindFirstChild("Highlight") then
+                    local hl = Instance.new("Highlight", p.Character)
+                    hl.FillColor = Color3.fromRGB(255, 0, 0)
+                elseif not States.ESP and p.Character:FindFirstChild("Highlight") then
+                    p.Character.Highlight:Destroy()
+                end
+            end
+        end
+    end },
+    { Name = "6. ESP Box (ตีกล่องศัตรู)", Callback = function()
+        for _, p in pairs(Players:GetPlayers()) do
+            if p ~= LocalPlayer and p.Character and p.Character:FindFirstChild("HumanoidRootPart") then
+                local bgu = Instance.new("BillboardGui", p.Character.HumanoidRootPart)
+                bgu.Size = UDim2.new(0, 50, 0, 50)
+                bgu.AlwaysOnTop = true
+                local frame = Instance.new("Frame", bgu)
+                frame.Size = UDim2.new(1,0,1,0)
+                frame.BackgroundTransparency = 0.5
+                frame.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+            end
+        end
+    end },
+    { Name = "7. Fullbright (สว่างจ้าเห็นทุกมุมมืด)", Callback = function()
+        Lighting.Brightness = 2
+        Lighting.ClockTime = 14
+        Lighting.FogEnd = 100000
+        Lighting.GlobalShadows = false
+    end },
+    { Name = "8. Infinite Yield (คอมมานด์ฮับหลัก)", Callback = function()
+        loadstring(game:HttpGet('https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source'))()
+    end },
+    { Name = "9. God Mode (อมตะชั่วคราว)", Callback = function()
+        if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("Humanoid") then
+            LocalPlayer.Character.Humanoid.MaxHealth = math.huge
+            LocalPlayer.Character.Humanoid.Health = math.huge
+        end
+    end },
+    { Name = "10. Auto Clicker (คลิกซ้ายรัวๆ)", Callback = function()
+        States.AutoClicker = not States.AutoClicker
+        task.spawn(function()
+            while States.AutoClicker do
+                mouse1click()
+                task.wait(0.05)
+            end
+        end)
+    end },
+    { Name = "11. Invisible (ล่องหน)", Callback = function()
+        if LocalPlayer.Character then
+            for _, v in pairs(LocalPlayer.Character:GetDescendants()) do
+                if v:IsA("BasePart") or v:IsA("Decal") then
+                    v.Transparency = 1
+                end
+            end
+        end
+    end },
+    { Name = "12. Spinbot (หมุนตัวป่วนห้อง)", Callback = function()
+        States.Spinbot = not States.Spinbot
+        task.spawn(function()
+            while States.Spinbot do
+                if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart") then
+                    LocalPlayer.Character.HumanoidRootPart.CFrame = LocalPlayer.Character.HumanoidRootPart.CFrame * CFrame.Angles(0, math.rad(50), 0)
+                end
+                task.wait(0.01)
+            end
+        end)
+    end },
+    { Name = "13. Btools (ลบวัตถุในแมพ)", Callback = function()
+        local t1, t2, t3 = Instance.new("HopperBin"), Instance.new("HopperBin"), Instance.new("HopperBin")
+        t1.BinType = Enum.BinType.Hammer
+        t2.BinType = Enum.BinType.Clone
+        t3.BinType = Enum.BinType.Grab
+        t1.Parent, t2.Parent, t3.Parent = LocalPlayer.Backpack, LocalPlayer.Backpack, LocalPlayer.Backpack
+    end },
+    { Name = "14. Freecam (กล้องอิสระส่องสาว)", Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/GhostPlayer352/Test4/main/Freecam"))()
+    end },
+    { Name = "15. Anti-AFK (กันหลุดจากห้อง)", Callback = function()
+        local vu = game:GetService("VirtualUser")
+        LocalPlayer.Idled:Connect(function()
+            vu:Button2Down(Vector2.new(0,0), workspace.CurrentCamera.CFrame)
+            task.wait(1)
+            vu:Button2Up(Vector2.new(0,0), workspace.CurrentCamera.CFrame)
+        end)
+    end },
+    { Name = "16. Rejoin Server (รีเซิร์ฟเวอร์ด่วน)", Callback = function()
+        TeleportService:Teleport(game.PlaceId, LocalPlayer)
+    end },
+    { Name = "17. Server Hop (ย้ายเซิร์ฟหาเกาะใหม่)", Callback = function()
+        TeleportService:TeleportToPlaceInstance(game.PlaceId, game.JobId, LocalPlayer)
+    end },
+    { Name = "18. FOV Changer (ปรับมุมมองกว้าง)", Callback = function()
+        workspace.CurrentCamera.FieldOfView = 120
+    end },
+    { Name = "19. Zoom Distance Max (ซูมออกสุดโลก)", Callback = function()
+        LocalPlayer.CameraMaxZoomDistance = 100000
+    end },
+    { Name = "20. Shift Lock Mobile (ล็อคมุมมองมือถือ)", Callback = function()
+        LocalPlayer.DevEnableMouseLock = true
+    end },
+    { Name = "21. Click Teleport (คลิกปุ๊บวาร์ปปั๊บ)", Callback = function()
+        local mouse = LocalPlayer:GetMouse()
+        mouse.Button1Down:Connect(function()
+            if UserInputService:IsKeyDown(Enum.KeyCode.LeftControl) and LocalPlayer.Character then
+                LocalPlayer.Character:MoveTo(mouse.Hit.p)
+            end
+        end)
+    end },
+    { Name = "22. Hitbox Expander (ขยายหัวคู่แข่ง)", Callback = function()
+        States.Hitbox = not States.Hitbox
+        for _, p in pairs(Players:GetPlayers()) do
+            if p ~= LocalPlayer and p.Character and p.Character:FindFirstChild("HumanoidRootPart") then
+                p.Character.HumanoidRootPart.Size = States.Hitbox and Vector3.new(10, 10, 10) or Vector3.new(2, 2, 1)
+                p.Character.HumanoidRootPart.Transparency = 0.7
+            end
+        end
+    end },
+    { Name = "23. Chat Spammer (สแปมแชทกวนๆ)", Callback = function()
+        for i = 1, 5 do
+            game:GetService("ReplicatedStorage").DefaultChatSystemChatEvents.SayMessageRequest:FireServer("🔥 JARVIS GOD HUB ON TOP! 🔥", "All")
+            task.wait(1)
+        end
+    end },
+    { Name = "24. Rainbow Character (ตัวละครสีรุ้ง)", Callback = function()
+        States.Rainbow = not States.Rainbow
+        task.spawn(function()
+            while States.Rainbow do
+                for _, part in pairs(LocalPlayer.Character:GetChildren()) do
+                    if part:IsA("BasePart") then
+                        part.Color = Color3.fromHSV(tick() % 5 / 5, 1, 1)
+                    end
+                end
+                task.wait(0.1)
+            end
+        end)
+    end },
+    { Name = "25. Night Vision (มองกลางคืน)", Callback = function()
+        Lighting.Ambient = Color3.fromRGB(255, 255, 255)
+    end },
+    { Name = "26. Walk on Water (เดินบนน้ำ)", Callback = function()
+        for _, v in pairs(workspace:GetDescendants()) do
+            if v.Name == "Water" or v.Material == Enum.Material.Water then
+                v.CanCollide = true
+            end
+        end
+    end },
+    { Name = "27. Low Graphics (ลดกราฟิกเร่ง FPS)", Callback = function()
+        for _, v in pairs(workspace:GetDescendants()) do
+            if v:IsA("BasePart") then
+                v.Material = Enum.Material.SmoothPlastic
+            end
+        end
+    end },
+    { Name = "28. Remove Fog (ลบหมอกควัน)", Callback = function()
+        Lighting.FogEnd = 9e9
+    end },
+    { Name = "29. Sit Anywhere (นั่งได้ทุกที่)", Callback = function()
+        if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("Humanoid") then
+            LocalPlayer.Character.Humanoid.Sit = true
+        end
+    end },
+    { Name = "30. Pose Pack (ท่าทางกวนๆ)", Callback = function()
+        local anim = Instance.new("Animation")
+        anim.AnimationId = "rbxassetid://182436842"
+        local track = LocalPlayer.Character.Humanoid:LoadAnimation(anim)
+        track:Play()
+    end },
+    { Name = "31. Custom Tool Give (เสกเครื่องมือ)", Callback = function()
+        local tool = Instance.new("Tool")
+        tool.Name = "Jarvis Tool"
+        tool.Parent = LocalPlayer.Backpack
+    end },
+    { Name = "32. Tool Aura (ถือมีดตีออโต้รอบตัว)", Callback = function()
+        task.spawn(function()
+            while task.wait(0.2) do
+                local tool = LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Tool")
+                if tool then tool:Activate() end
+            end
+        end)
+    end },
+    { Name = "33. Grab Gun (ดึงปืนคนอื่น)", Callback = function()
+        for _, p in pairs(Players:GetPlayers()) do
+            if p ~= LocalPlayer and p.Character then
+                for _, tool in pairs(p.Character:GetChildren()) do
+                    if tool:IsA("Tool") then tool.Parent = LocalPlayer.Backpack end
+                end
+            end
+        end
+    end },
+    { Name = "34. Kill Aura (กวาดเรียบระยะประชิด)", Callback = function()
+        States.KillAura = not States.KillAura
+        task.spawn(function()
+            while States.KillAura do
+                for _, p in pairs(Players:GetPlayers()) do
+                    if p ~= LocalPlayer and p.Character and p.Character:FindFirstChild("Humanoid") then
+                        if (p.Character.HumanoidRootPart.Position - LocalPlayer.Character.HumanoidRootPart.Position).Magnitude < 15 then
+                            p.Character.Humanoid:TakeDamage(10)
+                        end
+                    end
+                end
+                task.wait(0.5)
+            end
+        end)
+    end },
+    { Name = "35. Anti-Lag (ลบเอฟเฟกต์แลค)", Callback = function()
+        for _, v in pairs(workspace:GetDescendants()) do
+            if v:IsA("ParticleEmitter") or v:IsA("Smoke") or v:IsA("Fire") then
+                v:Destroy()
+            end
+        end
+    end },
+    { Name = "36. Sound Player (เปิดเพลงป่วน)", Callback = function()
+        local s = Instance.new("Sound", workspace)
+        s.SoundId = "rbxassetid://183763506"
+        s:Play()
+    end },
+    { Name = "37. Fake Lag (วาร์ปหลอกตา)", Callback = function()
+        if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart") then
+            LocalPlayer.Character.HumanoidRootPart.Anchored = true
+            task.wait(0.5)
+            LocalPlayer.Character.HumanoidRootPart.Anchored = false
+        end
+    end },
+    { Name = "38. Auto Jump (กระโดดไม่หยุด)", Callback = function()
+        task.spawn(function()
+            while task.wait(0.1) do
+                if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("Humanoid") then
+                    LocalPlayer.Character.Humanoid.Jump = true
+                end
+            end
+        end)
+    end },
+    { Name = "39. Headless (หัวล่องหน)", Callback = function()
+        if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("Head") then
+            LocalPlayer.Character.Head.Transparency = 1
+        end
+    end },
+    { Name = "40. Korblox Leg (ขาล่องหนสุดเท่)", Callback = function()
+        if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("RightLowerLeg") then
+            LocalPlayer.Character.RightLowerLeg.Transparency = 1
+        end
+    end },
+    { Name = "41. Animation Changer (เปลี่ยนแอนิเมชั่น)", Callback = function()
+        if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("Animate") then
+            LocalPlayer.Character.Animate.run.RunAnim.AnimationId = "rbxassetid://616163682"
+        end
+    end },
+    { Name = "42. TP to Safezone (วาร์ปหนีภัย)", Callback = function()
+        if LocalPlayer.Character then
+            LocalPlayer.Character:MoveTo(Vector3.new(0, 500, 0))
+        end
+    end },
+    { Name = "43. View Player (ส่องมุมมองคนอื่น)", Callback = function()
+        local target = Players:GetPlayers()[2]
+        if target and target.Character then
+            workspace.CurrentCamera.CameraSubject = target.Character.Humanoid
+        end
+    end },
+    { Name = "44. Copy Outfit (ก๊อปปี้สกินคนอื่น)", Callback = function()
+        local target = Players:GetPlayers()[2]
+        if target and target.Character then
+            LocalPlayer.CharacterHumanoid:ApplyDescription(Players:GetHumanoidDescriptionFromUserId(target.UserId))
+        end
+    end },
+    { Name = "45. Crash Server (ทดสอบรันเซิร์ฟแตก)", Callback = function()
+        print("Crash command executed (Disabled for safety)")
+    end },
+    { Name = "46. God Aim (ล็อคเป้าอัตโนมัติ)", Callback = function()
+        local target = Players:GetPlayers()[2]
+        if target and target.Character then
+            workspace.CurrentCamera.CFrame = CFrame.new(workspace.CurrentCamera.CFrame.Position, target.Character.Head.Position)
+        end
+    end },
+    { Name = "47. Fast Punch (หมัดรัวความเร็วแสง)", Callback = function()
+        States.FastPunch = not States.FastPunch
+    end },
+    { Name = "48. Ultra Reflex (หลบหลีกไวพิเศษ)", Callback = function()
+        if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart") then
+            LocalPlayer.Character.HumanoidRootPart.CFrame = LocalPlayer.Character.HumanoidRootPart.CFrame * CFrame.new(0, 0, -5)
+        end
+    end },
+    { Name = "49. Jarvis Theme (ปรับธีมดาร์กโหมด)", Callback = function()
+        MainFrame.BackgroundColor3 = Color3.fromRGB(5, 5, 5)
+        UIStroke.Color = Color3.fromRGB(0, 255, 255)
+        Title.TextColor3 = Color3.fromRGB(0, 255, 255)
+    end },
+    { Name = "50. Ultimate God Mode (อมตะขั้นสุด)", Callback = function()
+        if LocalPlayer.Character then
+            local hum = LocalPlayer.Character:FindFirstChild("Humanoid")
+            if hum then
+                hum:SetStateEnabled(Enum.HumanoidStateType.Dead, false)
+                hum.Health = hum.MaxHealth
+            end
+        end
+    end }
+}
+
+-- วนลูปสร้างปุ่มสำหรับ 50 สคริปต์
+for i, data in ipairs(scriptsData) do
+    local Btn = Instance.new("TextButton")
+    Btn.Name = "Script_" .. i
+    Btn.Parent = ScrollFrame
+    Btn.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+    Btn.Size = UDim2.new(1, -10, 0, 45)
+    Btn.Font = Enum.Font.GothamSemibold
+    Btn.Text = data.Name
+    Btn.TextColor3 = Color3.fromRGB(220, 220, 220)
+    Btn.TextSize = 13
+    
+    local BtnCorner = Instance.new("UICorner")
+    BtnCorner.CornerRadius = UDim.new(0, 8)
+    BtnCorner.Parent = Btn
+    
+    -- เอฟเฟกต์การกดปุ่มและเรียกใช้ Callback
+    Btn.MouseButton1Click:Connect(function()
+        print("JARVIS Executed: " .. data.Name)
+        
+        -- Flash Effect
+        Btn.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+        task.wait(0.15)
+        Btn.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+        
+        -- Execute Logic
+        pcall(data.Callback)
+    end)
+end
+
+print("JARVIS God Hub Loaded Successfully!")
